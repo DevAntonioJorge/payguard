@@ -173,7 +173,9 @@ Separar `Payment` (intenção de cobrança) de `PaymentAttempt` (cada tentativa 
 
 ---
 
-## 7. Decisões em Aberto para o Setup Inicial
+## 7. Decisões Definidas para o Setup Inicial
 
-- **Build tool:** Maven vs. Gradle.
-- **Validação modular:** uso de Spring Modulith para testes de fronteira entre módulos vs. organização pura por pacotes.
+- **Build tool:** Maven multi-módulo (`payguard` como POM pai, com módulos `payguard-app` e `provider-simulator`).
+- **Stack base:** Java 25 LTS + Spring Boot 4.2.0 (`spring-boot-starter-webmvc`, `spring-boot-starter-restclient`, `spring-boot-starter-aspectj`, `spring-boot-starter-flyway`), Resilience4j 2.4.0 (`resilience4j-spring-boot4` + `resilience4j-micrometer`) e Testcontainers 2.x.
+- **Validação modular:** Spring Modulith 2.2.0 (`ApplicationModules.verify()`) garantindo as fronteiras entre `payment`, `routing`, `gateway`, `messaging` e `ledger`.
+- **Documentação de API:** Springdoc OpenAPI 3.2.1 (`springdoc-openapi-starter-webmvc-ui`).

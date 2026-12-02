@@ -36,8 +36,9 @@ Consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) para a topologia completa,
 
 ## Stack planejada
 
-- **Linguagem & Framework:** Java 21, Spring Boot 3
-- **Resiliência:** Resilience4j (Circuit Breaker, TimeLimiter)
+- **Linguagem & Framework:** Java 25, Spring Boot 4.2 (Maven multi-módulo), Spring Modulith 2.2
+- **Resiliência:** Resilience4j 2.4 (Circuit Breaker, TimeLimiter)
+- **Documentação API:** Springdoc OpenAPI 3.2 (Swagger UI)
 - **Mensageria:** Apache Kafka (KRaft) + Spring Kafka (`@RetryableTopic` + DLT)
 - **Persistência:** PostgreSQL
 - **Simulação de Provedores:** Módulo `provider-simulator` (3 instâncias com injeção de caos via API)
@@ -54,7 +55,7 @@ Repositório multi-módulo com um **monólito modular** principal e um **simulad
 ## Roadmap
 
 - [x] Definição de escopo e arquitetura inicial
-- [ ] Setup multi-módulo (Java 21 + Spring Boot) e `docker-compose.yml` (PostgreSQL, Kafka KRaft, Kafka UI, Prometheus, Grafana)
+- [ ] Setup multi-módulo (Java 25 + Spring Boot 4.2) e `docker-compose.yml` (PostgreSQL, Kafka KRaft, Kafka UI, Prometheus, Grafana)
 - [ ] Implementação do `provider-simulator` com injeção de falhas (`/chaos`)
 - [ ] Módulo `payment` (API `202 Accepted`, `Idempotency-Key`, máquina de estados, `Payment` e `PaymentAttempt`)
 - [ ] Módulo `messaging` (Transactional Outbox + Relay + Consumers + Retry/DLT)
